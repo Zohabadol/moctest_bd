@@ -1,0 +1,36 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    /**
+     * Run the migrations.
+     */
+    public function up(): void
+    {
+        Schema::create('exams', function (Blueprint $table) {
+            $table->id("exam_id");
+            $table->string("exam_name"); 
+            // total mark , total question , thumbnail 
+            $table->integer("total_marks"); 
+            $table->integer("total_questions"); 
+            $table->string("thumbnail")->nullable();  
+            $table->integer("category_id"); 
+            $table->integer("duration");
+            $table->tinyInteger('status')->default(0);
+            $table->softDeletes();  
+            $table->timestamps();
+        });
+    }
+
+    /**
+     * Reverse the migrations.
+     */
+    public function down(): void
+    {
+        Schema::dropIfExists('exams');
+    }
+};
